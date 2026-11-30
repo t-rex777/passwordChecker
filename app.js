@@ -15,7 +15,7 @@ app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({extended:true}));
 app.use(express.static("public"));
 
-mongoose.connect("mongodb+srv://USER:PASSWORD@cluster0-r7gze.mongodb.net/passwordDB", {useNewUrlParser:true , useUnifiedTopology: true });
+mongoose.connect(process.env.MONGODB_URI, {useNewUrlParser:true , useUnifiedTopology: true });
 
 const passwordSchema = {
     password : String
